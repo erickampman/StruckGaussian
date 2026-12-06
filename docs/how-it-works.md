@@ -61,7 +61,7 @@ note-off.
   through a one-sample loop, so the sidebands run on in steps of the sine's frequency. Ring Fb stops
   at 0.98, short of the loop's pole. The spectrum draws the sidebands, solved exactly (`src/Module/RingMod.hpp`).
 - **Voices**: Poly 10, Poly 20, Poly 32, or Mono (legato, with glide).
-- **Presets**: eight cloud presets and Init in `Presets/*.json`, baked into the plugin at build
+- **Presets**: eighteen cloud presets and Init in `Presets/*.json`, baked into the plugin at build
   time.
 
 MIDI notes are sample-accurate: `process()` splits rendering at each event's frame offset.

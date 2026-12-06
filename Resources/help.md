@@ -248,17 +248,27 @@ The **Preset** menu at the top right holds the factory presets, in alphabetical 
 
 | Preset | Cloud | Decay | Character |
 |---|---|---|---|
+| Bent Bars | 18 modes, 1.2 oct up | 2 s | Stretch squeezes the partials: a detuned, slightly sour bar |
 | Chorus Unison | 12 modes, Width 0.008 | 3.5 s | Every mode on the note: a chorused single pitch |
 | Clang Cluster | 20 modes, 1.5 oct up | 2.2 s | Hard strike, bright and inharmonic |
 | Dark Gong | 40 modes, half an octave under | 3 s | Soft mallet; low modes ring long |
+| Felt Cluster | 14 modes, Width 0.25 | 1.8 s | Wall-Clock contact: high notes come out softer and duller, like felt hammers |
 | Focused Glass | 32 modes, Width 0.6 | 3 s | Focus 1 on the note, narrow: a clear pitch in a halo |
+| Glide Bowl | 8 modes, Width 0.03 | 6 s | Mono with glide; pressure rings it longer, timbre darkens it |
 | Halo | 48 modes, Width 1 | 4 s | A wide cloud with a broad loudness peak on the note |
 | Init | 16 modes, Width 0.5 | 2 s | The default patch |
+| Log Drum | 8 modes, an octave down | 0.9 s | A short, damped knock; velocity hardens the strike |
 | Never Twice | 24 modes, 0.8 oct up | 2.5 s | Reseed Per Note: every hit is a new cloud |
+| Noise Plate | 56 modes, Width 1.2 | 2.8 s | Noise strike on a wide plate: a brushed wash |
 | Octave Shimmer | 16 modes, an octave up, Width 0.015 | 3 s | The note with a chorused octave above it |
+| Pressure Glass | 36 modes, Width 0.7 | 6 s | Focus on the note; pressure rings it longer, timbre brightens it |
+| Ring Fifth | 16 modes, half an octave up | 3 s | Ring mod a fifth up, with a little feedback: metallic sidebands |
+| Stretched Bell | 24 modes, 0.8 oct up | 5 s | Stretch spreads the partials: a bell-like, slightly sharp top |
+| Sub Shimmer | 10 modes, an octave down, Width 0.012 | 3 s | A chorused sub-octave under the note |
+| Unmoored | 20 modes, Width 0.3 | 3.5 s | Keep Fund off: no mode on the note, so the pitch floats |
 | Wood Cluster | 10 modes, Width 0.35 | 0.5 s | Heavy damping: a short, woody knock |
 
-- **Choosing a preset sets every sound parameter**, Voices, the Expression knobs and Ring included (every factory preset has Ring off). It leaves the **MPE** switch alone.
+- **Choosing a preset sets every sound parameter**, Voices, the Expression knobs and Ring included (only Ring Fifth turns Ring on). It leaves the **MPE** switch alone.
 - The menu shows **--** until you choose one, and again when the editor is reopened. Changing a knob after choosing a preset doesn't change the name shown.
 
 **Your own patches:** **Save** and **Load**, left of Help, write the patch to a file and read one back, through the system's file dialog. The first time, the dialog opens on **Documents/StruckGaussian**; after that, on the last folder you used. Save offers the name of the preset or patch you last chose, or **Untitled**.

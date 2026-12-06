@@ -5,6 +5,13 @@ All notable changes to StruckGaussian. Versions follow the git tags; the format 
 
 ## [Unreleased]
 
+### Added
+
+- Ten factory presets, for what the first nine left out: the Noise strike, Stretch, Keep Fund off,
+  Mono with glide, Wall-Clock contact, Ring, and pressure and timbre (Bent Bars, Felt Cluster,
+  Glide Bowl, Log Drum, Noise Plate, Pressure Glass, Ring Fifth, Stretched Bell, Sub Shimmer,
+  Unmoored).
+
 ## [0.9.1] - 2026-11-26
 
 ### Added
