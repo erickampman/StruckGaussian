@@ -5,6 +5,8 @@ All notable changes to StruckGaussian. Versions follow the git tags; the format 
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-08
+
 ### Added
 
 - Ten factory presets, for what the first nine left out: the Noise strike, Stretch, Keep Fund off,
