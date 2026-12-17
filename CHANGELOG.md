@@ -5,6 +5,13 @@ All notable changes to StruckGaussian. Versions follow the git tags; the format 
 
 ## [Unreleased]
 
+### Fixed
+
+- macOS: after the editor was dragged to a display with a different scale (a Retina and a
+  non-Retina screen), it kept its old look until clicked. It now redraws once the move settles.
+- macOS: on a Retina display the editor could open at a quarter of its area, undoing the size
+  the host gave it.
+
 ## [0.9.2] - 2026-12-08
 
 ### Added
