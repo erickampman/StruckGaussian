@@ -5,6 +5,8 @@ All notable changes to StruckGaussian. Versions follow the git tags; the format 
 
 ## [Unreleased]
 
+## [0.9.4] - 2026-12-24
+
 ### Added
 
 - The editor's header shows the version; a build off a release's tag adds its commit.
