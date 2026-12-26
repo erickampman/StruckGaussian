@@ -52,7 +52,7 @@ The host saves every parameter with its project.
 - **Middle:** **Object** and **Decay**.
 - **Bottom:** **Global**, **Timbre** and **Expression**. Global's two menus, Voices and MPE, share its first column.
 
-Each panel has its own colour: steel for Global, amber for Strike, pink for Ring, green for Object, violet for Decay, copper for Timbre and teal for Expression. Each knob shows its name above it and its value below.
+Each panel has its own colour: steel for Global, amber for Strike, pink for Ring, green for Object, violet for Decay, copper for Timbre and teal for Expression. Each knob shows its name above it and its value below, and its ring fills up to the value. On knobs with a neutral setting (Pitch, Centre, Stretch, Focus Ctr, Ring Pitch and the Expression knobs), a small mark at the top shows where that is, and the ring fills from there.
 
 **Resizing:** drag the host window's corner. The panel keeps its shape (1080 × 780) and scales everything in it; the smallest size is 864 × 624.
 :::

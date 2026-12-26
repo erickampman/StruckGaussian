@@ -150,6 +150,11 @@ message(STATUS "${PROJECT_NAME} version (shown): ${STRUCKGAUSSIAN_VERSION_DISPLA
 # Only the editor's file gets it, so a commit (which configures again) rebuilds that file alone.
 set_property(SOURCE src/UI/StruckGaussianUI.cpp APPEND PROPERTY COMPILE_DEFINITIONS STRUCKGAUSSIAN_VERSION_DISPLAY="${STRUCKGAUSSIAN_VERSION_DISPLAY}")
 target_include_directories(struckgaussian_core PRIVATE "${STRUCKGAUSSIAN_UW_CORE_DIR}/src")
+# uw-ui (git submodule): the editor's widgets, header-only. STRUCKGAUSSIAN_UW_UI_DIR points at another clone.
+# Its README has the knobs' settings (UW_UI_KNOBS and so on); this uses the defaults.
+set(STRUCKGAUSSIAN_UW_UI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/uw-ui" CACHE PATH "uw-ui source")
+add_subdirectory("${STRUCKGAUSSIAN_UW_UI_DIR}" "${CMAKE_BINARY_DIR}/uw-ui" EXCLUDE_FROM_ALL)
+target_link_libraries(struckgaussian_core PRIVATE uw::ui)
 
 target_include_directories(struckgaussian_core PUBLIC
     src                               # plugin_gui.h (the DSP <-> GUI seam)
@@ -170,10 +175,6 @@ add_dependencies(struckgaussian_core generate_presets generate_resources)
 set_source_files_properties(src/UI/StruckGaussianUI.cpp "${DPF_ROOT_DIR}/distrho/src/DistrhoUI.cpp"
     PROPERTIES COMPILE_OPTIONS "$<$<CXX_COMPILER_ID:GNU>:-Wno-cpp>")
 dpf__add_plugin_specific_ui_sources(struckgaussian_core FALSE)   # macOS: DistrhoUI_macOS.mm
-if(APPLE)
-    # The live Retina scale of the host window (see the file's header comment).
-    target_sources(struckgaussian_core PRIVATE src/UI/BackingScale_mac.mm)
-endif()
 # Dev-only JSON patch dumper (keystroke → file); compiled out of release builds.
 if(STRUCKGAUSSIAN_PRESET_DUMP)
     target_compile_definitions(struckgaussian_core PRIVATE STRUCKGAUSSIAN_PRESET_DUMP=1)

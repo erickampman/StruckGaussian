@@ -5,6 +5,15 @@ All notable changes to StruckGaussian. Versions follow the git tags; the format 
 
 ## [Unreleased]
 
+### Changed
+
+- The editor's knobs are flat: a solid cap with a pointer, and a ring in the panel's colour that
+  shows the value. On Pitch, Centre, Stretch, Focus Ctr, Ring Pitch and the Expression knobs the
+  ring fills from the neutral value (9 for Stretch, 0 for the others), which has a small mark at the
+  top.
+- Centre and Focus Ctr have 0 at the top of the knob, so the two halves turn at different rates.
+  Their ranges, presets and automation are unchanged.
+
 ## [0.9.5] - 2026-12-24
 
 ### Fixed
