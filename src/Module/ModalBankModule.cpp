@@ -295,8 +295,8 @@ const KPBuffPair* ProcessModalBankModule(uint64_t processCallID, uint32_t count,
         }
         st->ringPhase = phase;
         // flush a decayed tail rather than recirculate denormals
-        st->ringPrevL = std::fabs(prevL) < 1e-20f ? 0.0f : prevL;
-        st->ringPrevR = std::fabs(prevR) < 1e-20f ? 0.0f : prevR;
+        st->ringPrevL = std::fabs(prevL) >= 1e-20f ? prevL : 0.0f;   // NaN too
+        st->ringPrevR = std::fabs(prevR) >= 1e-20f ? prevR : 0.0f;   // NaN too
     } else {
         st->ringPrevL = st->ringPrevR = 0.0f;
     }
