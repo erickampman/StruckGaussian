@@ -102,6 +102,7 @@ public:
 
 private:
     void recomputeIfDirty();
+    void retuneState(int i, double oldA1, double oldA2);
     void flushDenormals();
 
     // Structure-of-arrays so the mode loop can vectorize. Left scalar for now:
