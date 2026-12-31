@@ -380,6 +380,14 @@ target_link_libraries(pm-voicemanager-test PRIVATE pm_framework)
 add_executable(pm-stability-test test/pm_stability_test.cpp)
 target_link_libraries(pm-stability-test PRIVATE pm_framework)
 
+# Cutting the sound off (All Sound Off, a reset) fades instead of clicking.
+add_executable(pm-cut-test test/pm_cut_test.cpp)
+target_link_libraries(pm-cut-test PRIVATE pm_framework)
+
+# A note that takes a sounding note's voice: on time, clean, never lost and never stuck.
+add_executable(pm-steal-test test/pm_steal_test.cpp)
+target_link_libraries(pm-steal-test PRIVATE pm_framework)
+
 add_executable(ss-bend-test test/ss_bend_test.cpp)
 target_link_libraries(ss-bend-test PRIVATE pm_framework)
 target_include_directories(ss-bend-test PRIVATE external/clap/include)   # clap_ump.h
@@ -397,7 +405,8 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
     endif()
     # tests that pull in vendored headers → relaxed (unused params in inline methods).
     foreach(t pm-module-test pm-sinosc-test pm-ifscore-test pm-adsr-test pm-modules-test pm-factory-test
-              pm-voice-test pm-voicemanager-test pm-stability-test pm-modroute-test ss-bend-test)
+              pm-voice-test pm-voicemanager-test pm-stability-test pm-modroute-test ss-bend-test pm-cut-test
+              pm-steal-test)
         target_compile_options(${t} PRIVATE -Wall -Wno-unknown-pragmas -Wno-unused-parameter)
     endforeach()
 endif()
@@ -435,6 +444,11 @@ set_tests_properties(pm-voicemanager PROPERTIES PASS_REGULAR_EXPRESSION "ALL PAS
 
 add_test(NAME pm-stability COMMAND pm-stability-test)
 set_tests_properties(pm-stability PROPERTIES PASS_REGULAR_EXPRESSION "ALL PASS")
+
+add_test(NAME pm-cut COMMAND pm-cut-test)
+set_tests_properties(pm-cut PROPERTIES PASS_REGULAR_EXPRESSION "ALL PASS")
+add_test(NAME pm-steal COMMAND pm-steal-test)
+set_tests_properties(pm-steal PROPERTIES PASS_REGULAR_EXPRESSION "ALL PASS")
 
 add_test(NAME ss-bend COMMAND ss-bend-test)
 set_tests_properties(ss-bend PROPERTIES PASS_REGULAR_EXPRESSION "ALL PASS")
