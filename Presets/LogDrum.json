@@ -12,7 +12,7 @@
     "name": "Log Drum"
   },
   "schema": "struckgaussian.preset",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "state": {
     "parameterState": {
       "Global": {

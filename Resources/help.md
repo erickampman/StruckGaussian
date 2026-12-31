@@ -38,7 +38,7 @@ Each note goes through three stages:
 4. **Change the cloud** with **Width** and **Centre** in the Object panel, and watch the spectrum at the top left redraw. **Seed** picks a different cloud of the same shape.
 5. **Make the note's pitch stand out** with **Focus** in the Timbre panel: at 1 the modes nearest the note are loudest. Narrow **Focus Wid** to make the others fall away faster.
 6. **Change how long it rings** with **Decay**, and how quickly its upper modes die away with **Damp**.
-7. **Change the mallet** with **Hardness** in the Strike panel: lower is harder and brighter.
+7. **Change the mallet** with **Hardness** in the Strike panel: higher is harder and brighter.
 
 The host saves every parameter with its project.
 :::
@@ -89,12 +89,12 @@ It's drawn for a nominal C3 (moved by **Pitch**), for the **Seed**'s cloud: with
 ## Strike {#strike}
 The exciter: what hits the object, and how hard.
 - **Strike** (Mallet / Noise): **Mallet** is a smooth bump, like a mallet's contact; **Noise** is a burst of white noise of the same length, for a scraped or brushed attack. Default Mallet.
-- **Hardness** (0–1, default 0.30): how long the contact lasts. **0** is a single-sample impulse, the hardest and brightest strike, which sets every mode ringing equally. Higher values lengthen the contact, which rolls off the upper modes, as a softer mallet does. Hardness changes the tone, not the level: the burst is scaled so a softer hit isn't louder.
+- **Hardness** (0–1, default 0.70): how hard the mallet is, which sets how long the contact lasts. **1** is a single-sample impulse, the hardest and brightest strike, which sets every mode ringing equally. Lower values lengthen the contact, which rolls off the upper modes, as a softer mallet does. Hardness changes the tone, not the level: the burst is scaled so a softer hit isn't louder.
 - **Vel>Level** (0–1, default 1.00): how much velocity sets loudness. At **1** loudness follows velocity fully; at **0** every note strikes at full level.
-- **Vel>Hard** (0–1, default 0.50): how much velocity hardens the strike. A harder hit shortens the contact, by up to Hardness × Vel>Hard at full velocity, so harder playing is brighter as well as louder.
+- **Vel>Hard** (0–1, default 0.50): how much velocity hardens the strike. A harder hit raises Hardness: at full velocity it goes Vel>Hard of the way to 1 (at 0.50, halfway), so harder playing is brighter as well as louder.
 - **Contact** (Note-Rel / Wall-Clk): how the contact length is measured.
-  - **Note-Rel** (default): in periods of the played note. At Hardness 1 the contact spans 1.6 periods, so the strike sits at the same place relative to the fundamental on every key, and level and tone stay even across the keyboard. (Capped at 100 ms, which matters only below about 25 Hz.)
-  - **Wall-Clk**: in fixed time, up to 20 ms at Hardness 1, like a real mallet: low notes come out fuller and high notes brighter and more percussive.
+  - **Note-Rel** (default): in periods of the played note. At Hardness 0 the contact spans 1.6 periods, so the strike sits at the same place relative to the fundamental on every key, and level and tone stay even across the keyboard. (Capped at 100 ms, which matters only below about 25 Hz.)
+  - **Wall-Clk**: in fixed time, up to 20 ms at Hardness 0, like a real mallet: low notes come out fuller and high notes brighter and more percussive.
 :::
 
 ::: {.callout .callout-note .card}

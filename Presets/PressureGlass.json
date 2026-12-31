@@ -12,7 +12,7 @@
     "name": "Pressure Glass"
   },
   "schema": "struckgaussian.preset",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "state": {
     "parameterState": {
       "Global": {
@@ -23,7 +23,7 @@
       },
       "Strike": {
         "type": "0",
-        "hardness": "0.200000",
+        "hardness": "0.800000",
         "velToLevel": "1.000000",
         "velToHardness": "0.500000",
         "contactMode": "0"

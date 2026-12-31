@@ -14,6 +14,26 @@ All notable changes to StruckGaussian. Versions follow the git tags; the format 
 - Centre and Focus Ctr have 0 at the top of the knob, so the two halves turn at different rates.
   Their ranges, presets and automation are unchanged.
 - Modes, Seed and Stretch turn in whole steps, and a click of the wheel is one step. Stretch has a tick at each.
+- **Hardness turns up for a harder mallet**: 1 is now the hardest, brightest strike and 0 the
+  softest, the other way up from before. The default is 0.70, the same sound as the old 0.30.
+  Factory presets, saved patches and host projects from before load sounding as they did; host
+  automation of Hardness recorded before this plays inverted.
+
+### Fixed
+
+- A ringing note keeps its level when its pitch moves (a bend, a glide or the Pitch knob). It could
+  get up to 4 times louder two octaves down.
+- A mode dropped by the Modes knob is cleared. It used to come back, frozen, when the count went up
+  again.
+- Very low, long-ringing modes could run away and break the sound. They are now stable at every
+  pitch and decay.
+- A numerical fault (a NaN) in the modes, the ring mod or the output stage now gives silence for a
+  moment, and the sound starts again. It used to silence the synth until it was reloaded.
+- A note that takes over a sounding voice now starts on time, whatever the buffer size, after a 5 ms
+  fade of the old note, and nothing of the old note carries into it. A release that arrives during
+  that fade is no longer lost. When every voice is already being taken over, the newest note wins.
+- All Sound Off and a host reset fade the sound out instead of clicking, and leave nothing of the
+  old note in the next one.
 
 ## [0.9.5] - 2026-12-24
 

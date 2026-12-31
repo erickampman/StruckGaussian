@@ -12,7 +12,7 @@
     "name": "Dark Gong"
   },
   "schema": "struckgaussian.preset",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "state": {
     "parameterState": {
       "Global": {
@@ -23,7 +23,7 @@
       },
       "Strike": {
         "type": "0",
-        "hardness": "0.600000",
+        "hardness": "0.400000",
         "velToLevel": "1.000000",
         "velToHardness": "0.500000",
         "contactMode": "0"
