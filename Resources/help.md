@@ -89,7 +89,7 @@ It's drawn for a nominal C3 (moved by **Pitch**), for the **Seed**'s cloud: with
 ## Strike {#strike}
 The exciter: what hits the object, and how hard.
 - **Strike** (Mallet / Noise): **Mallet** is a smooth bump, like a mallet's contact; **Noise** is a burst of white noise of the same length, for a scraped or brushed attack. Default Mallet.
-- **Hardness** (0–1, default 0.70): how hard the mallet is, which sets how long the contact lasts. **1** is a single-sample impulse, the hardest and brightest strike, which sets every mode ringing equally. Lower values lengthen the contact, which rolls off the upper modes, as a softer mallet does. Hardness changes the tone, not the level: the burst is scaled so a softer hit isn't louder.
+- **Hardness** (0–1, default 0.88): how hard the mallet is, which sets how long the contact lasts. **1** is a single-sample impulse, the hardest and brightest strike, which sets every mode ringing equally. Lower values lengthen the contact, which rolls off the upper modes, as a softer mallet does. Hardness changes the tone, not the level: the burst is scaled so a softer hit isn't louder.
 - **Vel>Level** (0–1, default 1.00): how much velocity sets loudness. At **1** loudness follows velocity fully; at **0** every note strikes at full level.
 - **Vel>Hard** (0–1, default 0.50): how much velocity hardens the strike. A harder hit raises Hardness: at full velocity it goes Vel>Hard of the way to 1 (at 0.50, halfway), so harder playing is brighter as well as louder.
 - **Contact** (Note-Rel / Wall-Clk): how the contact length is measured.
@@ -145,7 +145,7 @@ How long the object rings, and which modes die first.
 ## Global {#global}
 - **Voices** (Mono / Poly 10 / Poly 20 / Poly 32, default Poly 10): how many notes can sound at once. See [Voices and MIDI](#voices-midi).
 - **Glide** (0.1 ms to 2 s, default 10 ms): the time to slide from one note's pitch to the next. **Only in Mono**; in the Poly modes each note starts on its own pitch.
-- **Level** (0–2, default 0.50): the output level, as a gain.
+- **Level** (0–2, default 1.77): the output level, as a gain.
 - **Spread** (0–1, default 0.30): spreads the modes across the stereo field, lowest on the left to highest on the right. **0** puts them all in the centre.
 - **MPE** (Off / On, default Off): treats the input as an MPE controller (a lower zone). See [Voices and MIDI](#voices-midi). Presets don't change it: it describes your controller, not the sound.
 :::
@@ -266,7 +266,7 @@ The **Preset** menu at the top right holds the factory presets, in alphabetical 
 | Stretched Bell | 24 modes, 0.8 oct up | 5 s | Stretch spreads the partials: a bell-like, slightly sharp top |
 | Sub Shimmer | 10 modes, an octave down, Width 0.012 | 3 s | A chorused sub-octave under the note |
 | Unmoored | 20 modes, Width 0.3 | 3.5 s | Keep Fund off: no mode on the note, so the pitch floats |
-| Wood Cluster | 10 modes, Width 0.35 | 0.5 s | Heavy damping: a short, woody knock |
+| Wood Cluster | 10 modes, Width 0.35 | 0.8 s | Heavy damping: a short, woody knock |
 
 - **Choosing a preset sets every sound parameter**, Voices, the Expression knobs and Ring included (only Ring Fifth turns Ring on). It leaves the **MPE** switch alone.
 - The menu shows **--** until you choose one, and again when the editor is reopened. Changing a knob after choosing a preset doesn't change the name shown.

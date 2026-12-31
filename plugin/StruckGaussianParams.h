@@ -68,11 +68,11 @@ static constexpr ParamSpec kParams[kParamCount] = {
    // Global
    {"Voices",     "voices",   "",    0.0f,   3.0f,   1.0f,  false, true },
    {"Glide",      "glide",    "s",   0.0001f, 2.0f,  0.01f, true,  false},
-   {"Level",      "level",    "",    0.0f,   2.0f,   0.5f,  false, false},
+   {"Level",      "level",    "",    0.0f,   2.0f,   1.77f, false, false},
    {"Spread",     "spread",   "",    0.0f,   1.0f,   0.3f,  false, false},
    // Strike
    {"Strike",     "strkType", "",    0.0f,   1.0f,   0.0f,  false, true },
-   {"Hardness",   "hardness", "",    0.0f,   1.0f,   0.7f,  false, false},
+   {"Hardness",   "hardness", "",    0.0f,   1.0f,   0.88f, false, false},
    {"Vel>Level",  "velLevel", "",    0.0f,   1.0f,   1.0f,  false, false},
    {"Vel>Hard",   "velHard",  "",    0.0f,   1.0f,   0.5f,  false, false},
    {"Contact",    "contact",  "",    0.0f,   1.0f,   0.0f,  false, true },

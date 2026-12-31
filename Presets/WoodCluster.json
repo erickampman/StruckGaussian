@@ -18,12 +18,12 @@
       "Global": {
         "voiceMode": "1",
         "glide": "0.010000",
-        "level": "0.500000",
+        "level": "1.750000",
         "spread": "0.300000"
       },
       "Strike": {
         "type": "0",
-        "hardness": "0.550000",
+        "hardness": "0.950000",
         "velToLevel": "1.000000",
         "velToHardness": "0.500000",
         "contactMode": "0"
@@ -37,8 +37,8 @@
         "cloudReseed": "0",
         "cloudKeepFund": "1",
         "stretch": "9",
-        "decayT60": "0.500000",
-        "dampTilt": "1.800000",
+        "decayT60": "0.800000",
+        "dampTilt": "1.200000",
         "cloudFocus": "0.500000",
         "cloudFocusCentre": "0.000000",
         "cloudFocusWidth": "0.400000"

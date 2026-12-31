@@ -15,9 +15,14 @@ All notable changes to StruckGaussian. Versions follow the git tags; the format 
   Their ranges, presets and automation are unchanged.
 - Modes, Seed and Stretch turn in whole steps, and a click of the wheel is one step. Stretch has a tick at each.
 - **Hardness turns up for a harder mallet**: 1 is now the hardest, brightest strike and 0 the
-  softest, the other way up from before. The default is 0.70, the same sound as the old 0.30.
-  Factory presets, saved patches and host projects from before load sounding as they did; host
-  automation of Hardness recorded before this plays inverted.
+  softest, the other way up from before. Saved patches and host projects from before load sounding
+  as they did; host automation of Hardness recorded before this plays inverted.
+- **Every factory preset is louder, most with a harder mallet**: by about 4 to 16 dB, since they were
+  much quieter than the other synths' and their strikes were soft. Init, the default patch, is one of
+  them, so the default Level is now 1.77 (it was 0.50) and the default Hardness 0.88. A firm note now
+  reaches the soft knee, which rounds off up to 4 dB of its strike. Projects and saved patches keep the
+  values they were saved with.
+- Wood Cluster rings a little longer: Decay 0.8 s (it was 0.5) and Damp 1.2 (it was 1.8).
 
 ### Fixed
 

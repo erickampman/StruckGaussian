@@ -67,8 +67,9 @@ note-off.
 **Output.** Each voice's ceiling and the summed output use the same soft curve (`SoftKnee.hpp`:
 linear below −6 dBFS, then a tanh curve toward 0 dBFS). StruckGaussian has no output trim, unlike
 the other synths: its sound is very peaky, and raising it to their shared level (about −18 dBFS RMS
-by the measure in their how-it-works) drove the knee into flattening loud notes. Its default patch
-sits at about −26.6 dBFS by that measure.
+by the measure in their how-it-works) drove the knee into flattening loud notes. The
+factory presets make up for it with Level instead (1.77 in the default patch), set so that a note at
+velocity 100 loses no more than about 3 dB of its peak to the knee.
 
 MIDI notes are sample-accurate: `process()` splits rendering at each event's frame offset.
 Parameter changes are applied per host block, and the note port advertises (and prefers) the MIDI
