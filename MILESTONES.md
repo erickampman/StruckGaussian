@@ -124,6 +124,11 @@ A sine at the note, ring modulating each voice, its product added to the struck 
 ## M4: Later
 - [x] Pitch 7.25 as persistent per-key tuning table (CLAP tuning stays per-note)
 - [x] Move onto the DPF fork (erickampman/DPF) with own DGL_NAMESPACE (2026-10-23)
+- [ ] Raise the output's soft knee from −6 to about −3 dBFS, after the preview (2026-12-31): chords of the
+  presets made of a few nearly pure tones (Chorus Unison, Octave Shimmer, Sub Shimmer) sat in the knee long
+  enough for its rounding to be heard, so those three were lowered 6 dB instead. A higher knee (StruckSynth
+  and StruckRoom use about −3 dBFS) would bend less of every preset; recheck that the Ring Fb test still
+  rounds off instead of flattening, and compare the presets by ear
 
 ## Experiment: mode cloud (2026-10-25)
 - [x] `tools/cloudlab`: offline renderer, the object's modes drawn from a Gaussian (log2 ratio ~ Normal(mean, sigma)
