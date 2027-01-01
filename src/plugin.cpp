@@ -547,10 +547,10 @@ clap_process_status plug_process(const clap_plugin_t* plugin, const clap_process
 
     for (; nextEvent < numEvents; ++nextEvent) processEvent(p, in->get(in, nextEvent));
 
-    // The gentle in/out curve (SoftKnee.hpp): untouched below -6 dBFS, never past 0 dBFS, so Ring Fb
-    // on loud notes can't overload the host.
-    softKnee(left, frames);
-    softKnee(right, frames);
+    // The gentle in/out curve (SoftKnee.hpp): untouched below about -3 dBFS, never past 0 dBFS, so
+    // chords and Ring Fb on loud notes can't overload the host.
+    softKnee(left, frames, kOutputKnee);
+    softKnee(right, frames, kOutputKnee);
     return CLAP_PROCESS_CONTINUE;
 }
 

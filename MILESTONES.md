@@ -124,11 +124,17 @@ A sine at the note, ring modulating each voice, its product added to the struck 
 ## M4: Later
 - [x] Pitch 7.25 as persistent per-key tuning table (CLAP tuning stays per-note)
 - [x] Move onto the DPF fork (erickampman/DPF) with own DGL_NAMESPACE (2026-10-23)
-- [ ] Raise the output's soft knee from −6 to about −3 dBFS, after the preview (2026-12-31): chords of the
-  presets made of a few nearly pure tones (Chorus Unison, Octave Shimmer, Sub Shimmer) sat in the knee long
-  enough for its rounding to be heard, so those three were lowered 6 dB instead. A higher knee (StruckSynth
-  and StruckRoom use about −3 dBFS) would bend less of every preset; recheck that the Ring Fb test still
-  rounds off instead of flattening, and compare the presets by ear
+- [x] Raise the output's soft knee from −6 to about −3 dBFS (2026-12-31): chords of the presets made of
+  a few nearly pure tones (Chorus Unison, Octave Shimmer, Sub Shimmer) sat in the knee long enough for its
+  rounding to be heard; those three were also lowered 6 dB. Only the summed output's knee moved (0.7, as
+  StruckSynth and StruckRoom): at 0.7 each voice's ceiling all but flattened Ring Fb driven hard (the
+  ss-clap rounding test failed, 23 samples at the peak), so it stays at 0.5. Measured against no knee, C-major
+  chords at velocity 100 come out 11 dB cleaner than with the old knee in Chorus Unison and 15 dB in Sub
+  Shimmer, but only 1 dB in Octave Shimmer, whose chord peaks about +4 dBFS before the knee
+- [ ] Chord strikes sum in phase (2026-12-31): a three-note chord at velocity 100 peaks about 9 dB above one
+  note (Init: +10.6 dBFS before the knee, against +1.4), so in most presets a chord's strike goes well into
+  the knee whatever its height; the dense presets hide it. Tame it before the voices are summed (as
+  StruckSynth's M4 item), or set the presets' Level for chords rather than single notes
 
 ## Experiment: mode cloud (2026-10-25)
 - [x] `tools/cloudlab`: offline renderer, the object's modes drawn from a Gaussian (log2 ratio ~ Normal(mean, sigma)

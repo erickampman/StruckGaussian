@@ -903,6 +903,8 @@ int main(int argc, char** argv) {
         check(softKnee(0.25f) == 0.25f && softKnee(-0.5f) == -0.5f, "soft knee: unchanged up to -6 dBFS");
         check(softKnee(0.6f) < 0.6f && softKnee(0.6f) > 0.59f, "soft knee: gentle just past the knee");
         check(softKnee(-2.0f) == -softKnee(2.0f), "soft knee: odd");
+        check(softKnee(0.7f, kOutputKnee) == 0.7f && softKnee(0.8f, kOutputKnee) < 0.8f
+              && softKnee(0.8f, kOutputKnee) > 0.79f, "output knee: unchanged up to about -3 dBFS, gentle past it");
         bool rising = true, bounded = true;
         for (float x = 0.0f, prev = -1.0f; x < 50.0f; x += 0.01f) {
             const float y = softKnee(x);

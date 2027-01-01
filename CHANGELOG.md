@@ -25,6 +25,8 @@ All notable changes to StruckGaussian. Versions follow the git tags; the format 
 - Chorus Unison, Octave Shimmer and Sub Shimmer stay nearer their old level (Chorus Unison and Sub
   Shimmer 1.5 dB quieter than before, Octave Shimmer 3.5 dB louder): their sound is a few nearly pure
   tones, and chords of them at the louder level were audibly rounded off by the soft knee.
+- The output's soft knee starts at about −3 dBFS (it was −6), so loud chords are rounded off less.
+  Each voice's own ceiling still starts at −6 dBFS, so Ring Fb driven hard rounds off as before.
 - Wood Cluster rings a little longer: Decay 0.8 s (it was 0.5) and Damp 1.2 (it was 1.8).
 
 ### Fixed

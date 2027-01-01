@@ -521,9 +521,9 @@ frequencies are inharmonic whatever the setting.</li>
 </ul>
 <p>The fed-back signal is limited to ±1, so very loud notes with Ring Fb
 near the top distort. The spectrum doesn't show that distortion.
-StruckGaussian's output never goes past 0 dBFS: above −6 dBFS a gentle
-curve rounds the loudest peaks off (each voice's, and the whole
-output's) instead of clipping them flat, so a loud Ring Fb note sounds
+StruckGaussian's output never goes past 0 dBFS: a gentle curve rounds
+the loudest peaks off instead of clipping them flat (each voice's above
+−6 dBFS, and the whole output's above about −3 dBFS), so a loud Ring Fb note sounds
 compressed rather than harsh.</p>
 </section>
 <section id="object" class="callout callout-note card">
@@ -1034,7 +1034,7 @@ an MPE controller: member channels bend ±48 semitones. Turn
 <strong>MPE</strong> off.</li>
 <li><strong>Distortion, or loud notes sounding squashed.</strong> Lower
 <strong>Level</strong>. Many loud notes ringing together add up, and
-above −6 dBFS the output's gentle curve rounds them off. With
+above about −3 dBFS the output's gentle curve rounds them off. With
 <strong>Ring Fb</strong> near the top, the feedback limit distorts loud
 notes too; lower Ring Fb or Level.</li>
 <li><strong>A rebuilt StruckGaussian doesn't show its changes.</strong>
