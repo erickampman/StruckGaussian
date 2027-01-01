@@ -17,14 +17,16 @@ All notable changes to StruckGaussian. Versions follow the git tags; the format 
 - **Hardness turns up for a harder mallet**: 1 is now the hardest, brightest strike and 0 the
   softest, the other way up from before. Saved patches and host projects from before load sounding
   as they did; host automation of Hardness recorded before this plays inverted.
-- **The factory presets are louder, most with a harder mallet**: most by about 4 to 16 dB, since they were
+- **The factory presets are louder, most with a harder mallet**: most by up to about 10 dB, since they were
   much quieter than the other synths' and their strikes were soft. Init, the default patch, is one of
   them, so the default Level is now 1.77 (it was 0.50) and the default Hardness 0.88. A firm note now
-  reaches the soft knee, which rounds off up to 4 dB of its strike. Projects and saved patches keep the
+  reaches its voice's soft ceiling, which rounds off up to 4 dB of its strike. Projects and saved patches keep the
   values they were saved with.
-- Chorus Unison, Octave Shimmer and Sub Shimmer stay nearer their old level (Chorus Unison and Sub
-  Shimmer 1.5 dB quieter than before, Octave Shimmer 3.5 dB louder): their sound is a few nearly pure
-  tones, and chords of them at the louder level were audibly rounded off by the soft knee.
+- Chorus Unison, Octave Shimmer and Sub Shimmer are quieter than before (Chorus Unison and Sub
+  Shimmer by 7.5 dB, Octave Shimmer by 2.5 dB): their sound is a few nearly pure
+  tones, and chords of them at the other presets' level were audibly rounded off by the soft knee.
+- The output is 6.0 dB quieter, to leave more room for chords.
+  Saved projects and patches come out 6.0 dB quieter too.
 - The output's soft knee starts at about −3 dBFS (it was −6), so loud chords are rounded off less.
   Each voice's own ceiling still starts at −6 dBFS, so Ring Fb driven hard rounds off as before.
 - Wood Cluster rings a little longer: Decay 0.8 s (it was 0.5) and Damp 1.2 (it was 1.8).

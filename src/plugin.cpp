@@ -489,6 +489,8 @@ void plug_on_main_thread(const clap_plugin_t* plugin) {
     }
 }
 
+static constexpr float kOutputTrim = 0.5012f;   // -6.0 dB, see the end of plug_process
+
 clap_process_status plug_process(const clap_plugin_t* plugin, const clap_process_t* process) {
     Plugin* p = self(plugin);
 
@@ -546,6 +548,10 @@ clap_process_status plug_process(const clap_plugin_t* plugin, const clap_process
     }
 
     for (; nextEvent < numEvents; ++nextEvent) processEvent(p, in->get(in, nextEvent));
+
+    // 6 dB down: 2 dB with the other synths' trims and 4 dB more with StruckSynth's and StruckRoom's, since
+    // chords distorted too easily. Before the knee, so chords go less far into it.
+    for (uint32_t i = 0; i < frames; ++i) { left[i] *= kOutputTrim; right[i] *= kOutputTrim; }
 
     // The gentle in/out curve (SoftKnee.hpp): untouched below about -3 dBFS, never past 0 dBFS, so
     // chords and Ring Fb on loud notes can't overload the host.

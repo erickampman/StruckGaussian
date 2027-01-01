@@ -67,11 +67,12 @@ note-off.
 **Output.** Each voice's ceiling and the summed output use the same soft curve (`SoftKnee.hpp`:
 linear below a knee, then a tanh curve toward 0 dBFS). The voice's knee is at −6 dBFS, so Ring Fb
 driven far past it is rounded off rather than flattened; the summed output's is at about −3 dBFS,
-so chords are bent less. StruckGaussian has no output trim, unlike
-the other synths: its sound is very peaky, and raising it to their shared level (about −18 dBFS RMS
+so chords are bent less. A fixed output trim of −6.0 dB
+(`kOutputTrim` in `src/plugin.cpp`) comes before that knee. It lowers the sound rather than raising it to
+the other synths' level: the sound is very peaky, and raising it to their shared level (about −20 dBFS RMS
 by the measure in their how-it-works) drove the knee into flattening loud notes. The
 factory presets make up for it with Level instead (1.77 in the default patch), set so that a note at
-velocity 100 loses no more than about 3 dB of its peak to the knee. Chorus Unison, Octave Shimmer
+velocity 100 loses no more than about 3 dB of its peak to its voice's knee. Chorus Unison, Octave Shimmer
 and Sub Shimmer sit 6 dB below that: their few nearly pure tones show the knee's rounding plainly,
 so chords of them need the headroom. Notes struck together sum in phase, so a three-note chord's
 strike peaks about 9 dB above one note's and goes well into the knee in most presets; their denser
